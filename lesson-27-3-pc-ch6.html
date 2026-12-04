@@ -2973,7 +2973,7 @@ function downloadJournal() {
   html += '.q-label{font-size:13px;font-weight:bold;color:#3A4A6B;margin:16px 0 2px;}';
   html += '.q-answer{font-size:14px;color:#0E1C42;margin:0 0 4px;padding:6px 12px;background:#f8f9fc;border-left:3px solid #D6F2FB;border-radius:4px;white-space:pre-wrap;}';
   html += '.no-answer{color:#B0B8CC;font-style:italic;}';
-  html += '</style></head><body>';
+  html += '</style></head><\u0062ody>';
   html += '<h1>My Work — Lesson 27.3</h1>';
   html += '<h2>Prince Caspian — Chapter 6: The People That Lived In Hiding</h2>';
   sections.forEach(function(sec) {
@@ -2990,7 +2990,7 @@ function downloadJournal() {
   });
   html += '<div class="section-title">Mini-Game Results</div>';
   html += '<p>' + (window._fillinMorphDone ? '✅' : '⬜') + ' Morphology Word Bases</p>';
-  html += '</body></html>';
+  html += '<\/body></html>';
   var win = window.open('', '_blank');
   win.document.write(html);
   win.document.close();

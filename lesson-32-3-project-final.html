@@ -3694,7 +3694,7 @@ function pfDownload(){
     '.sk span{font-family:Arial,sans-serif;font-size:11px;font-weight:bold;background:#0E1C42;color:#fff;border-radius:999px;padding:3px 9px;margin-right:4px;}'+
     '.note{font-size:14px;color:#3A4A6B;white-space:pre-wrap;margin-top:8px;} .lab{font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#7A88A8;}'+
     '.na{color:#B0B8CC;font-style:italic;} .foot{font-family:Arial,sans-serif;font-size:11px;color:#7A88A8;text-align:center;margin-top:30px;}';
-  var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+pfEsc(title)+'</title><style>'+css+'</style></head><body>';
+  var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+pfEsc(title)+'</title><style>'+css+'</style></head><\u0062ody>';
   h+='<div class="cover"><div class="sub">4th Grade ELA &middot; Year-End Portfolio</div><h1>'+pfEsc(title)+'</h1><div class="books">🐭 👩‍🦰 ⭐ 🚆 🦁</div>';
   h+='<div class="intro">'+(intro?pfEsc(intro):'<span class="na">(no introduction yet)</span>')+'</div></div>';
   for(var n=1;n<=3;n++){
@@ -3705,7 +3705,7 @@ function pfDownload(){
     if(p.skills.length)h+='<div class="sk">'+p.skills.map(function(s){return '<span>'+pfEsc(s)+'</span>';}).join('')+'</div>';
     h+='<div class="lab" style="margin-top:10px;">'+(n===3?'How I grew':'What it shows')+'</div><div class="note">'+(p.note?pfEsc(p.note):'<span class="na">(no answer yet)</span>')+'</div></div>';
   }
-  h+='<div class="foot">Optima Academy Online &middot; 4th Grade ELA &middot; Lesson 32.3</div></body></html>';
+  h+='<div class="foot">Optima Academy Online &middot; 4th Grade ELA &middot; Lesson 32.3</div><\/body></html>';
   var win=window.open('','_blank');if(!win)return;win.document.write(h);win.document.close();setTimeout(function(){win.print();},400);
 }
 function pfPickSample(b){
@@ -3735,7 +3735,7 @@ function downloadJournal(){
     {title:'✍️ WRITING CONNECTION',ids:['journal-writing']},
     {title:'✏️ RWM — MIMIC SENTENCE',ids:['journal-rwm']}
   ];
-  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Lesson 32.3 — My Work</title><style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;padding:0 20px;color:#1a1a2e;line-height:1.7;}h1{font-size:22px;border-bottom:3px solid #2D5016;padding-bottom:8px;}h2{font-size:14px;color:#7A88A8;margin-bottom:24px;}.st{font-size:16px;font-weight:bold;color:#0E1C42;margin:28px 0 4px;padding:8px 0 4px;border-bottom:2px solid #E2E8F4;}.ql{font-size:13px;font-weight:bold;color:#3A4A6B;margin:16px 0 2px;}.qa{font-size:14px;color:#0E1C42;margin:0 0 4px;padding:6px 12px;background:#f8f9fc;border-left:3px solid #D6F2FB;border-radius:4px;white-space:pre-wrap;}.na{color:#B0B8CC;font-style:italic;}.gm{margin-top:28px;padding-top:12px;border-top:2px solid #E2E8F4;}.gt{font-size:16px;font-weight:bold;color:#0E1C42;margin-bottom:8px;}.gl{font-size:14px;margin-bottom:4px;}</style></head><body>';
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Lesson 32.3 — My Work</title><style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;padding:0 20px;color:#1a1a2e;line-height:1.7;}h1{font-size:22px;border-bottom:3px solid #2D5016;padding-bottom:8px;}h2{font-size:14px;color:#7A88A8;margin-bottom:24px;}.st{font-size:16px;font-weight:bold;color:#0E1C42;margin:28px 0 4px;padding:8px 0 4px;border-bottom:2px solid #E2E8F4;}.ql{font-size:13px;font-weight:bold;color:#3A4A6B;margin:16px 0 2px;}.qa{font-size:14px;color:#0E1C42;margin:0 0 4px;padding:6px 12px;background:#f8f9fc;border-left:3px solid #D6F2FB;border-radius:4px;white-space:pre-wrap;}.na{color:#B0B8CC;font-style:italic;}.gm{margin-top:28px;padding-top:12px;border-top:2px solid #E2E8F4;}.gt{font-size:16px;font-weight:bold;color:#0E1C42;margin-bottom:8px;}.gl{font-size:14px;margin-bottom:4px;}</style></head><\u0062ody>';
   html+='<h1>📓 My Work — Lesson 32.3</h1><h2>Year-End Project — Portfolio and Presentation</h2>';
   sections.forEach(function(sec){
     html+='<div class="st">'+sec.title+'</div>';

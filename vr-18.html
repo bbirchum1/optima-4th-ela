@@ -199,6 +199,227 @@ footer{font-size:12.5px;color:#7A6A55;padding:14px 22px 26px;border-top:1px soli
     <div class="hd-sub"><span class="wk">WEEK 18</span><span>Number the Stars, Chapter 10 · Guide: <b>Grete</b></span></div>
   </div>
 </header>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+function _oaoSpotAll(word,sid){var s=document.getElementById(sid);
+if(!s||s.getAttribute('data-done')==='true')return;
+var res=document.getElementById(sid+'-result');
+if(word.classList.contains('correct-reveal'))return;
+if(word.getAttribute('data-correct')==='true'){word.classList.add('correct-reveal');
+var need=s.querySelectorAll('.spotter-word[data-correct="true"]').length;
+var got=s.querySelectorAll('.spotter-word.correct-reveal').length;
+if(got>=need){res.textContent='\u2705 That is all of them.';res.className='spotter-result show win';s.setAttribute('data-done','true');}
+else{res.textContent='\u2705 One down \u2014 keep looking.';res.className='spotter-result show win';}}
+else{word.classList.add('wrong-reveal');res.textContent='\uD83E\uDD14 Not that one \u2014 look again.';
+res.className='spotter-result show miss';setTimeout(function(){word.classList.remove('wrong-reveal');},600);}}
+</script>
+<script>
+function _oaoFbNear(g,sel){var all=[].slice.call(document.querySelectorAll(sel));
+for(var i=0;i<all.length;i++){if(g.compareDocumentPosition(all[i])&Node.DOCUMENT_POSITION_FOLLOWING)return all[i];}
+return all.length?all[all.length-1]:null;}
+</script>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{25A0}-\u{25FF}\u{2702}-\u{27B0}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu, "").replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+["”’')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
 <div class="banner" aria-hidden="true"><svg viewBox="0 0 920 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A dark house by the sea at night, its windows lit by candles, under a sky speckled with stars"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#070B23"/><stop offset="0.33" stop-color="#121A45"/><stop offset="0.67" stop-color="#2A3A6E"/><stop offset="1.00" stop-color="#44507E"/></linearGradient></defs><rect width="920" height="260" fill="url(#skyg)"/><rect x="0" y="200" width="920" height="60" fill="#1E2A2A"/><g class="tw"><circle cx="195" cy="39" r="1.9" fill="#FFFFFF" style="animation-delay:1.0s"/><circle cx="212" cy="133" r="1.9" fill="#FFFFFF" style="animation-delay:0.5s"/><circle cx="312" cy="125" r="2.2" fill="#FFFFFF" style="animation-delay:0.6s"/><circle cx="718" cy="38" r="1.5" fill="#FFFFFF" style="animation-delay:2.0s"/><circle cx="816" cy="52" r="2.2" fill="#FFFFFF" style="animation-delay:2.8s"/><circle cx="250" cy="51" r="1.3" fill="#FFFFFF" style="animation-delay:2.2s"/><circle cx="599" cy="137" r="1.3" fill="#FFFFFF" style="animation-delay:2.0s"/><circle cx="904" cy="134" r="1.3" fill="#FFFFFF" style="animation-delay:0.9s"/><circle cx="16" cy="95" r="2.4" fill="#FFFFFF" style="animation-delay:0.7s"/><circle cx="754" cy="111" r="1.8" fill="#FFFFFF" style="animation-delay:1.8s"/><circle cx="549" cy="77" r="2.2" fill="#FFFFFF" style="animation-delay:1.8s"/><circle cx="320" cy="149" r="1.2" fill="#FFFFFF" style="animation-delay:1.4s"/><circle cx="522" cy="45" r="1.7" fill="#FFFFFF" style="animation-delay:2.4s"/><circle cx="822" cy="49" r="1.3" fill="#FFFFFF" style="animation-delay:1.9s"/><circle cx="835" cy="119" r="1.2" fill="#FFFFFF" style="animation-delay:1.5s"/><circle cx="597" cy="33" r="2.3" fill="#FFFFFF" style="animation-delay:0.6s"/><circle cx="275" cy="144" r="2.2" fill="#FFFFFF" style="animation-delay:2.4s"/><circle cx="862" cy="147" r="1.7" fill="#FFFFFF" style="animation-delay:1.5s"/><circle cx="499" cy="46" r="1.7" fill="#FFFFFF" style="animation-delay:0.7s"/><circle cx="104" cy="147" r="1.5" fill="#FFFFFF" style="animation-delay:2.8s"/><circle cx="812" cy="169" r="1.6" fill="#FFFFFF" style="animation-delay:1.7s"/><circle cx="555" cy="142" r="1.0" fill="#FFFFFF" style="animation-delay:3.0s"/><circle cx="801" cy="30" r="1.7" fill="#FFFFFF" style="animation-delay:2.5s"/><circle cx="195" cy="106" r="1.6" fill="#FFFFFF" style="animation-delay:0.8s"/><circle cx="416" cy="100" r="1.2" fill="#FFFFFF" style="animation-delay:1.0s"/><circle cx="876" cy="164" r="1.4" fill="#FFFFFF" style="animation-delay:0.4s"/><circle cx="725" cy="146" r="2.2" fill="#FFFFFF" style="animation-delay:2.7s"/><circle cx="443" cy="45" r="2.1" fill="#FFFFFF" style="animation-delay:1.8s"/><circle cx="836" cy="117" r="1.0" fill="#FFFFFF" style="animation-delay:1.7s"/><circle cx="857" cy="125" r="1.8" fill="#FFFFFF" style="animation-delay:0.0s"/><circle cx="631" cy="73" r="1.6" fill="#FFFFFF" style="animation-delay:1.2s"/><circle cx="635" cy="150" r="1.7" fill="#FFFFFF" style="animation-delay:1.2s"/><circle cx="907" cy="46" r="1.3" fill="#FFFFFF" style="animation-delay:2.6s"/><circle cx="190" cy="102" r="2.0" fill="#FFFFFF" style="animation-delay:0.9s"/><circle cx="69" cy="31" r="2.3" fill="#FFFFFF" style="animation-delay:2.3s"/><circle cx="763" cy="53" r="2.4" fill="#FFFFFF" style="animation-delay:1.6s"/><circle cx="226" cy="75" r="2.3" fill="#FFFFFF" style="animation-delay:0.5s"/><circle cx="596" cy="67" r="1.2" fill="#FFFFFF" style="animation-delay:0.9s"/><circle cx="611" cy="103" r="1.1" fill="#FFFFFF" style="animation-delay:1.0s"/><circle cx="627" cy="76" r="2.3" fill="#FFFFFF" style="animation-delay:2.2s"/><circle cx="416" cy="112" r="2.2" fill="#FFFFFF" style="animation-delay:1.2s"/><circle cx="544" cy="10" r="1.4" fill="#FFFFFF" style="animation-delay:1.3s"/><circle cx="774" cy="19" r="1.8" fill="#FFFFFF" style="animation-delay:1.2s"/><circle cx="101" cy="63" r="1.4" fill="#FFFFFF" style="animation-delay:1.1s"/><circle cx="720" cy="120" r="1.1" fill="#FFFFFF" style="animation-delay:2.3s"/><circle cx="345" cy="74" r="2.1" fill="#FFFFFF" style="animation-delay:1.7s"/><circle cx="487" cy="143" r="1.8" fill="#FFFFFF" style="animation-delay:0.7s"/><circle cx="87" cy="127" r="2.2" fill="#FFFFFF" style="animation-delay:2.8s"/><circle cx="176" cy="31" r="1.3" fill="#FFFFFF" style="animation-delay:2.6s"/><circle cx="664" cy="133" r="1.7" fill="#FFFFFF" style="animation-delay:2.7s"/><circle cx="803" cy="105" r="2.2" fill="#FFFFFF" style="animation-delay:2.0s"/><circle cx="476" cy="13" r="1.7" fill="#FFFFFF" style="animation-delay:2.8s"/><circle cx="863" cy="56" r="1.9" fill="#FFFFFF" style="animation-delay:0.6s"/><circle cx="95" cy="109" r="1.9" fill="#FFFFFF" style="animation-delay:1.1s"/><circle cx="77" cy="155" r="1.0" fill="#FFFFFF" style="animation-delay:0.6s"/><circle cx="561" cy="43" r="2.0" fill="#FFFFFF" style="animation-delay:0.9s"/><circle cx="142" cy="66" r="2.0" fill="#FFFFFF" style="animation-delay:1.3s"/><circle cx="27" cy="142" r="1.6" fill="#FFFFFF" style="animation-delay:2.8s"/><circle cx="534" cy="50" r="1.4" fill="#FFFFFF" style="animation-delay:0.4s"/><circle cx="521" cy="164" r="1.3" fill="#FFFFFF" style="animation-delay:0.8s"/></g><path d="M0 190 Q230 182 460 190 T920 190 V260 H0 Z" fill="#1C2F4A" opacity=".95"/><g class="shine" fill="#9CB3C9" opacity=".55"><ellipse cx="40" cy="204" rx="10" ry="2.2"/><ellipse cx="110" cy="215" rx="14" ry="2.2"/><ellipse cx="180" cy="226" rx="18" ry="2.2"/><ellipse cx="250" cy="204" rx="22" ry="2.2"/><ellipse cx="320" cy="215" rx="10" ry="2.2"/><ellipse cx="390" cy="226" rx="14" ry="2.2"/><ellipse cx="460" cy="204" rx="18" ry="2.2"/><ellipse cx="530" cy="215" rx="22" ry="2.2"/><ellipse cx="600" cy="226" rx="10" ry="2.2"/><ellipse cx="670" cy="204" rx="14" ry="2.2"/><ellipse cx="740" cy="215" rx="18" ry="2.2"/><ellipse cx="810" cy="226" rx="22" ry="2.2"/><ellipse cx="880" cy="204" rx="10" ry="2.2"/></g><path d="M-60 226 Q60 176 180 216 T420 210 T660 218 V260 H-60 Z" fill="#1E2A2A"/><g transform="translate(380 246) scale(1.50)"><rect x="0" y="-40" width="70" height="40" fill="#B9AE98"/><path d="M-6 -40 L35 -72 L76 -40 Z" fill="#4A3324"/><rect x="10" y="-30" width="12" height="12" fill="#F6C27A" class="glow"/><rect x="48" y="-30" width="12" height="12" fill="#F6C27A" class="glow"/><rect x="29" y="-22" width="12" height="22" fill="#5B3A26"/><rect x="52" y="-66" width="8" height="16" fill="#6B4A3A"/></g><g class="glow"><rect x="150" y="212" width="10" height="34" rx="2" fill="#FFF3DC"/><ellipse cx="155" cy="204" rx="4" ry="8" fill="#FFB347"/><circle cx="155" cy="205" r="22" fill="#FFD36A" opacity=".2"/><rect x="181" y="204" width="10" height="42" rx="2" fill="#FFF3DC"/><ellipse cx="186" cy="196" rx="4" ry="8" fill="#FFB347"/><circle cx="186" cy="197" r="22" fill="#FFD36A" opacity=".2"/><rect x="212" y="196" width="10" height="50" rx="2" fill="#FFF3DC"/><ellipse cx="217" cy="187" rx="4" ry="8" fill="#FFB347"/><circle cx="217" cy="188" r="22" fill="#FFD36A" opacity=".2"/><rect x="244" y="205" width="10" height="41" rx="2" fill="#FFF3DC"/><ellipse cx="248" cy="197" rx="4" ry="8" fill="#FFB347"/><circle cx="248" cy="198" r="22" fill="#FFD36A" opacity=".2"/></g><g class="sway"><path d="M697 250 l18 -92 l18 92 z M700 211 l15 -50 l15 50 z M702 186 l13 -41 l13 41 z" fill="#102018"/><rect x="712" y="242" width="5" height="10" fill="#3B2A1C"/><path d="M744 250 l18 -93 l18 93 z M746 211 l15 -51 l15 51 z M749 185 l13 -42 l13 42 z" fill="#102018"/><rect x="759" y="242" width="5" height="10" fill="#3B2A1C"/><path d="M784 250 l18 -116 l18 116 z M786 201 l15 -64 l15 64 z M789 169 l13 -52 l13 52 z" fill="#102018"/><rect x="799" y="242" width="5" height="10" fill="#3B2A1C"/><path d="M815 250 l18 -81 l18 81 z M818 216 l15 -45 l15 45 z M821 193 l13 -36 l13 36 z" fill="#102018"/><rect x="831" y="242" width="5" height="10" fill="#3B2A1C"/></g></svg></div>
 <main>
   <section class="media">
