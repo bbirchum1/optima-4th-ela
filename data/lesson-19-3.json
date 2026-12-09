@@ -78,7 +78,7 @@
   "dol": "The model is a short sentence about Uncle Henrik explaining. The sentence to fix uses the same sound-alike word three times, and only one of them is right. One should point to a place, and one should show belonging. Read each in its spot and decide. Then add the marks that separate a list of three.",
   "guide1": "Today you stop hunting and start using. In grammar and spelling, you’ll study how a sentence gets fixed, and then choose the right sound-alike word yourself. Read each sentence for its meaning first. Ask what the word has to do in that spot, and the spelling will follow.",
   "morphology": "The street is getting brighter. Today two words take the shape root and two take a bending root. One of them is a word for clothes that make everyone match. Think about what is being shaped, or what is bending, and light four more windows.",
-  "vocabulary": "Match these four words again, and this time try to do it in your head before you tap. Then look ahead. Two of these words, compare and conclude, are exactly what you’ll be doing with the Afterword in the next lesson.",
+  "vocabulary": "Today you use these four words instead of matching them. Each practice sentence is missing one word. Look for the clue near the blank, like think back, or same and different, and type the word that fits. Then look ahead. Two of these words, compare and conclude, are exactly what you’ll be doing with the Afterword in the next lesson.",
   "grammar": "First you watch an editor at work. Read the before sentence out loud. It sounds perfect, and it’s full of mistakes. That’s what makes these words so tricky. Then fill in each blank by asking what the word means there, and fix one last sentence on your own.",
   "spelling": "Same move, new sentences. Every answer comes from the word bank, and each one sounds just like two others. So say the meaning to yourself first: belonging, a place, they are, toward, very, or a number. Then pick the spelling that carries that meaning.",
   "guide2": "Today’s Courage Watch is about a whole town being brave together. After the war, I learned how many people on our street had helped: the baker, the woman upstairs, the boy who delivered the papers. None of them ever told anyone. Annemarie’s run was one run among hundreds. Listen to how Uncle Henrik talks about the others.",
@@ -152,16 +152,25 @@
   "s4w19cf4": {
    "h1": "This word points toward a place.",
    "why": "<b>to</b> points toward something: to the water’s edge."
+  },
+  "vfill1": {
+   "h1": "The sentence says she wanted to fit in with what the soldiers expected. Which word means to fit in with a rule or shape?",
+   "why": "<b>conform</b> means to match a shape or rule, or to fit in. Its root <b>form</b> means shape."
+  },
+  "vfill2": {
+   "h1": "Look for the clue: what is the same and what is different. Which word means that?",
+   "why": "<b>compare</b> means to look at two things and notice what is the same and what is different."
+  },
+  "vfill3": {
+   "h1": "The clue is final idea. Which word means to come to a final idea?",
+   "why": "<b>conclude</b> means to finish, or to come to a final idea."
+  },
+  "vfill4": {
+   "h1": "The clue is think back. Which word means to think back?",
+   "why": "<b>reflect</b> means to think back. Its root <b>flect</b> means bend, so you bend your thinking back."
   }
  },
- "miss": {
-  "match": {
-   "conform": "Conform has the shape root inside it. Look for the meaning about matching or fitting in.",
-   "reflect": "Reflect has a bending root inside it. Look for the meaning about bending back, or thinking back.",
-   "compare": "Compare is about putting two things side by side. Look for the meaning about what is the same and what is different.",
-   "conclude": "Conclude is about the end. Look for the meaning about finishing, or coming to a final idea."
-  }
- },
+ "miss": {},
  "wordgame": {
   "type": "candles",
   "strand": "Morphology",
@@ -300,7 +309,8 @@
   {
    "find": "Vocabulary",
    "steps": [
-    "Play Quick Match: tap a word, then tap its meaning."
+    "Read the word bank.",
+    "Type the word that fits each practice sentence. Use the clue near the blank. Then tap Check My Work."
    ]
   },
   {
