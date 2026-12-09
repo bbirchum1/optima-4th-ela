@@ -92,13 +92,13 @@
  "dol": {
   "a": {
    "raw": "the fishermen were they’re on the water they’re boats carried more than fish and they’re the reason the handkerchief worked",
-   "fixed": "<strong>The</strong> fishermen were <strong>there</strong> on the water<strong>,</strong> <strong>their</strong> boats carried more than fish<strong>,</strong> and they’re the reason the handkerchief worked<strong>.</strong>",
-   "why": "A capital T to start. There (a place), their (belonging: the boats belong to the fishermen), they’re (they are) is already right. Commas separate the three parts, and a period ends the sentence."
+   "fixed": "<strong>The</strong> fishermen were <strong>there</strong> on the water<strong>.</strong> <strong>Their</strong> boats carried more than fish<strong>,</strong> and they’re the reason the handkerchief worked<strong>.</strong>",
+   "why": "A capital T to start. There (a place), their (belonging: the boats belong to the fishermen), they’re (they are) is already right. A period after water ends the first sentence, a capital T starts the next, a comma goes before and, and a period ends it."
   },
   "b": {
    "raw": "the rosens were they’re on the boat they’re friends were waiting in sweden and there safe at last",
-   "fixed": "<strong>The Rosens</strong> were <strong>there</strong> on the boat<strong>,</strong> <strong>their</strong> friends were waiting in <strong>Sweden</strong><strong>,</strong> and <strong>they’re</strong> safe at last<strong>.</strong>",
-   "why": "Capitals on The, Rosens and Sweden. There (a place), their (belonging), they’re (they are). Commas separate the three parts, and a period ends the sentence."
+   "fixed": "<strong>The Rosens</strong> were <strong>there</strong> on the boat<strong>.</strong> <strong>Their</strong> friends were waiting in <strong>Sweden</strong><strong>,</strong> and <strong>they’re</strong> safe at last<strong>.</strong>",
+   "why": "Capitals on The, Rosens and Sweden. There (a place), their (belonging), they’re (they are). A period after boat ends the first sentence, a capital T starts the next, a comma goes before and, and a period ends it."
   }
  },
  "scholar": {

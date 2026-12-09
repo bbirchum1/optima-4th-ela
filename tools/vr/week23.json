@@ -129,7 +129,7 @@
  "steps": {
   "build": "Open your menu (top button, right controller) and click <b>Models</b>. Build in this order:<ol class=\"road-order\"><li>stop 1, the parlor: a plain desk and chair with a gilded mirror behind</li><li>stop 2: the soldiers’ tents in a row</li><li>stop 3, the camp: a bonfire with the spelling book beside it</li></ol>",
   "say": "Walk the tour like the children led it. Practice these 2 sentences out loud:",
-  "frame": "“At the ___, Harriet saw ___. It showed her ___.”",
+  "frame": "“At the ___, Harriet saw ___. It showed her ___ because ___.”",
   "extra": "Line the path with <b>Flower Set 4</b>: scarlet poinsettias along Beaufort’s crooked streets.",
   "extraModels": [
    "Flower Set 4"

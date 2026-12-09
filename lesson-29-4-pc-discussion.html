@@ -2800,7 +2800,7 @@ return all.length?all[all.length-1]:null;}
   <div class="info-cell"><div class="info-icon" style="background:#E3F8ED;">📚</div><div><div class="info-label">Unit</div><div class="info-value">Unit 5</div><div class="info-detail">Prince Caspian (Lewis)</div></div></div>
   <div class="info-cell"><div class="info-icon" style="background:#EAF8FD;">📅</div><div><div class="info-label">Week</div><div class="info-value">Week 29</div><div class="info-detail">Lesson 29.4 · Day 4</div></div></div>
   <div class="info-cell"><div class="info-icon" style="background:#FFF3DC;">📖</div><div><div class="info-label">Reading</div><div class="info-value">Chapters 10&ndash;12</div><div class="info-detail">Response &amp; Reflection</div></div></div>
-  <div class="info-cell"><div class="info-icon" style="background:#F0E8FF;">✏️</div><div><div class="info-label">Focus</div><div class="info-value">Complex Sentences</div><div class="info-detail">Explain &amp; teach the concept</div></div></div>
+  <div class="info-cell"><div class="info-icon" style="background:#F0E8FF;">✏️</div><div><div class="info-label">Focus</div><div class="info-value">Commas in Dates &amp; Places</div><div class="info-detail">Explain &amp; teach the concept</div></div></div>
 </div>
 
 <!-- QUOTE STRIP -->
@@ -2826,7 +2826,7 @@ return all.length?all[all.length-1]:null;}
       <div class="intro-card-body">
         <div class="obj-line"><span class="obj-icon">📖</span><span><strong>Reading:</strong> I will <em>explain</em> how the themes of trust, forgiveness, and choosing the right path appear across Chapters 10&ndash;12 using evidence from the text.</span></div>
         <div class="obj-line"><span class="obj-icon">✏️</span><span><strong>Grammar:</strong> I will <em>explain</em> why commas in dates and places matter and teach the rule to a younger student.</span></div>
-        <div class="obj-line"><span class="obj-icon">🔤</span><span><strong>Spelling:</strong> I will <em>explain</em> the schwa rule in my own words.</span></div>
+        <div class="obj-line"><span class="obj-icon">🔤</span><span><strong>Spelling:</strong> I will <em>explain</em> how Greek and Latin word parts build meaning, in my own words.</span></div>
       </div>
     </div>
   </div>
@@ -2886,14 +2886,10 @@ return all.length?all[all.length-1]:null;}
       <div class="task-box">
         <div class="dol-model-label">&#10003; Correct Model &mdash; Capitalization, Commas &amp; Dialogue Punctuation</div>
         <div class="dol-sentence-wrap" id="dolModel">
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'Opening quotation mark begins the character&rsquo;s exact words.')">&ldquo;</span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'The first word of a quotation is capitalized.')">Wraiths and wreckage</span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'An exclamation point shows strong feeling. It goes inside the closing quotation mark.')">!</span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'Closing quotation mark ends the character&rsquo;s exact words.')">&rdquo;</span>
+          <span class="dol-highlight-word" onclick="dolHighlight(this,'Opening quotation mark begins the character&rsquo;s exact words.')">&ldquo;</span><span class="dol-highlight-word" onclick="dolHighlight(this,'The first word of a quotation is capitalized.')">Wraiths and wreckage</span><span class="dol-highlight-word" onclick="dolHighlight(this,'An exclamation point shows strong feeling. It goes inside the closing quotation mark.')">!</span><span class="dol-highlight-word" onclick="dolHighlight(this,'Closing quotation mark ends the character&rsquo;s exact words.')">&rdquo;</span>
           <span> gasped </span>
           <span class="dol-highlight-word" onclick="dolHighlight(this,'&quot;Trumpkin&quot; is a proper noun &mdash; always capitalized.')">Trumpkin</span>
-          <span> in the ghost of a voice</span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'A period ends the whole sentence.')">.</span>
+          <span> in the ghost of a voice</span><span class="dol-highlight-word" onclick="dolHighlight(this,'A period ends the whole sentence.')">.</span>
         </div>
         <div id="dolExplain" style="min-height:24px;margin-top:6px;font-size:13px;color:#34B76F;font-weight:700;"></div>
         <div class="dol-hint">Tap highlighted parts to see what&rsquo;s correct.</div>
@@ -3264,9 +3260,7 @@ function gatherAnswers(){
   output+='\n🎮 PRACTICE ACTIVITIES\n────────────────────────────────\n';
   output+=(window._rootMatchDone?'✅':'⬜')+' Morphology Word Base Match\n';
   var cDone=0; for(var i=1;i<=5;i++){var s=document.getElementById('depClause'+i);if(s&&s.getAttribute('data-done')==='true')cDone++;}
-  output+=(cDone>=5?'✅':'⬜')+' Dependent Clause Spotter\n';
   var sDone=0; for(var j=1;j<=3;j++){var sw=document.getElementById('schwa'+j);if(sw&&sw.getAttribute('data-done')==='true')sDone++;}
-  output+=(sDone>=3?'✅':'⬜')+' Schwa Odd One Out\n';
   var g=document.getElementById('gatheredOutput'); if(g)g.value=output;
 }
 
@@ -3464,8 +3458,7 @@ function downloadJournal(){
   var sDone=0; for(var j=1;j<=3;j++){var sw=document.getElementById('schwa'+j);if(sw&&sw.getAttribute('data-done')==='true')sDone++;}
   html+='<div class="gm"><div class="gt">🎮 Mini-Game Results</div>';
   html+='<div class="gl">'+(window._rootMatchDone?'✅':'⬜')+' Morphology Word Base Match</div>';
-  html+='<div class="gl">'+(cDone>=5?'✅':'⬜')+' Dependent Clause Spotter</div>';
-  html+='<div class="gl">'+(sDone>=3?'✅':'⬜')+' Schwa Odd One Out</div></div>';
+  html+='</div>';
   html+='';
   var win=window.open('','_blank'); win.document.write(html); win.document.close(); setTimeout(function(){win.print();},400);
 }

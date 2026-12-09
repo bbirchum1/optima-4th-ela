@@ -86,13 +86,13 @@
  "dol": {
   "a": {
    "raw": "annemarie does not know who great aunt birte is the name is unfamiliar to her",
-   "fixed": "<strong>Annemarie</strong> does not know who <strong>Great-Aunt Birte</strong> is<strong>.</strong> <strong>The</strong> name is unfamiliar to her<strong>.</strong>",
-   "why": "A capital A on Annemarie, capitals and a hyphen on Great-Aunt Birte, a period after is, a capital T to start the second sentence, and a period at the end."
+   "fixed": "<strong>Annemarie</strong> does not know who <strong>Great-aunt Birte</strong> is<strong>.</strong> <strong>The</strong> name is unfamiliar to her<strong>.</strong>",
+   "why": "A capital A on Annemarie, capitals and a hyphen on Great-aunt Birte, a period after is, a capital T to start the second sentence, and a period at the end."
   },
   "b": {
    "raw": "uncle henrik picks up the kitten he says great aunt birte has died",
-   "fixed": "<strong>Uncle Henrik</strong> picks up the kitten<strong>.</strong> <strong>He</strong> says <strong>Great-Aunt Birte</strong> has died<strong>.</strong>",
-   "why": "Capitals on Uncle Henrik, a period after kitten, a capital H to start the second sentence, capitals and a hyphen on Great-Aunt Birte, and a period at the end."
+   "fixed": "<strong>Uncle Henrik</strong> picks up the kitten<strong>.</strong> <strong>He</strong> says <strong>Great-aunt Birte</strong> has died<strong>.</strong>",
+   "why": "Capitals on Uncle Henrik, a period after kitten, a capital H to start the second sentence, capitals and a hyphen on Great-aunt Birte, and a period at the end."
   }
  },
  "scholar": {

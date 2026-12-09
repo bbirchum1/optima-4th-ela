@@ -105,7 +105,7 @@
  "steps": {
   "build": "Open your menu (top button, right controller) and click <b>Models</b>. Build in this order:<ol class=\"road-order\"><li>the house, two rocking chairs on the porch</li><li>the woodshed: a pile of firewood</li><li>the shelves: a flour sack and the jars of jelly</li><li>on a chair: her pocketful of papers</li></ol>",
   "say": "Sit on the porch, like Harriet planned to. Practice these 2 sentences out loud:",
-  "frame": "“The ___ shows Harriet won ___. But ___.”",
+  "frame": "“The ___ shows Harriet won ___. But she was still owed ___ because ___.”",
   "extra": "Put the <b>Western Town Red Train Cart</b> down the street: the train home.",
   "extraModels": [
    "Western Town Red Train Cart"

@@ -2484,7 +2484,7 @@ return all.length?all[all.length-1]:null;}
           <span class="dol-highlight-word" onclick="dolHighlight(this,'A strong action verb in the past tense.')">stepped</span>
           <span>into </span>
           <span>the </span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'A comma joins the two parts of the sentence.')">entrance,</span>
+          <span class="dol-highlight-word" onclick="dolHighlight(this,'No comma here. One subject (She) does both actions, so and then joins them without a comma.')">entrance</span>
           <span>and </span>
           <span>then </span>
           <span class="dol-highlight-word" onclick="dolHighlight(this,'A second action verb in the past tense.')">stopped</span>
@@ -2503,8 +2503,8 @@ return all.length?all[all.length-1]:null;}
 
         <button class="dol-check-btn" style="margin-top:12px;" onclick="document.getElementById('dolAns').classList.toggle('show')">🔍 Check My Work</button>
         <div class="dol-answer" id="dolAns">
-          <p style=”margin-bottom:6px;”><strong>Corrected:</strong> <strong>He</strong> <strong>walked</strong> into the <strong>library,</strong> and then <strong>gasped</strong> at the <strong>shelves.</strong></p>
-          <p style=”font-size:13px;color:#7A88A8;font-style:italic;”>Same structure as the model: capital letter at the start (He), two past-tense action verbs (walked, gasped) joined by a comma + “and,” and a period at the end.</p>
+          <p style="margin-bottom:6px;"><strong>Corrected:</strong> <strong>He</strong> <strong>walked</strong> into the <strong>library</strong> and then <strong>gasped</strong> at the <strong>shelves.</strong></p>
+          <p style="font-size:13px;color:#7A88A8;font-style:italic;">Same structure as the model: capital letter at the start (He), two past-tense action verbs (walked, gasped) joined by “and then” with no comma, because one subject does both actions, and a period at the end.</p>
         </div>
       </div>
     </div>
@@ -2536,10 +2536,10 @@ return all.length?all[all.length-1]:null;}
 
       <div class="callout callout-info"><span class="callout-icon">🧩</span><p>Type the missing <strong>prefix</strong> at the start of each word.</p></div>
       <div class="fillin-game" id="fillinGame">
-        <div class="fillin-item">un<input class="fillin-input" id="fill1" data-answer="safe" maxlength="8" placeholder="______">ly  — in a way that is not safe</div>
-        <div class="fillin-item">re<input class="fillin-input" id="fill2" data-answer="tell" maxlength="8" placeholder="______">ing  — saying again</div>
-        <div class="fillin-item"><input class="fillin-input" id="fill3" data-answer="help" maxlength="8" placeholder="______">fully  — in a helpful way</div>
-        <div class="fillin-item">un<input class="fillin-input" id="fill4" data-answer="broken" maxlength="8" placeholder="______">  — not broken</div>
+        <div class="fillin-item"><input class="fillin-input" id="fill1" data-answer="un" maxlength="8" placeholder="______">safe  — not safe</div>
+        <div class="fillin-item"><input class="fillin-input" id="fill2" data-answer="re" maxlength="8" placeholder="______">tell  — to tell again</div>
+        <div class="fillin-item"><input class="fillin-input" id="fill3" data-answer="pre" maxlength="8" placeholder="______">view  — to see before</div>
+        <div class="fillin-item"><input class="fillin-input" id="fill4" data-answer="dis" maxlength="8" placeholder="______">honest  — not honest</div>
         <button class="fillin-check-btn" onclick="checkFillIn(this)">Check My Work</button>
         <div class="fillin-feedback" id="fillinFeedback">🌱 All correct!</div>
       </div>
@@ -2779,17 +2779,17 @@ return all.length?all[all.length-1]:null;}
   <div class="activity bl-cyan">
     <div class="activity-head"><div class="activity-num" style="background:#55C8E8;">A</div><div><div class="activity-title">📖 Chapter Thinking</div><div class="activity-sub">Answer in complete sentences with evidence from the text.</div></div></div>
     <div class="activity-body">
-      <div class=”q-block”><div class=”q-text”><span class=”q-num”>1</span>When Mrs. Frisby says she is &ldquo;Mrs. Jonathan Frisby,&rdquo; Brutus immediately steps aside. What does this reaction tell you about how the rats felt about Jonathan? Use evidence from the text.</div></div>
-      <div class=”textbox-prompt”>Think about Brutus’s sudden change. Jonathan’s name has real power here.</div>
-      <textarea class=”journal-box” id=”journal-q1” data-label=”Q1: chapter thinking” placeholder=”Brutus’s reaction shows that Jonathan...” oninput=”autoSave(this,’dot-q1’);gatherAnswers();”></textarea>
+      <div class="q-block"><div class="q-text"><span class="q-num">1</span>When Mrs. Frisby says she is &ldquo;Mrs. Jonathan Frisby,&rdquo; Brutus immediately steps aside. What does this reaction tell you about how the rats felt about Jonathan? Use evidence from the text.</div></div>
+      <div class="textbox-prompt">Think about Brutus’s sudden change. Jonathan’s name has real power here.</div>
+      <textarea class="journal-box" id="journal-q1" data-label="Q1: chapter thinking" placeholder="Brutus’s reaction shows that Jonathan..." oninput="autoSave(this,'dot-q1');gatherAnswers();"></textarea>
 
-      <div class=”q-block”><div class=”q-text”><span class=”q-num”>2</span>As Justin leads Mrs. Frisby through the colony, she sees a library filled with books. Why is Mrs. Frisby so astonished, and what does the library tell us about how these rats are different from ordinary rats?</div></div>
-      <div class=”textbox-prompt”>Think about what a library means. What can these rats do that normal rats cannot?</div>
-      <textarea class=”journal-box” id=”journal-q2” data-label=”Q2: chapter thinking” placeholder=”Mrs. Frisby is astonished because... The library shows...” oninput=”autoSave(this,’dot-q2’);gatherAnswers();”></textarea>
+      <div class="q-block"><div class="q-text"><span class="q-num">2</span>As Justin leads Mrs. Frisby through the colony, she sees a library filled with books. Why is Mrs. Frisby so astonished, and what does the library tell us about how these rats are different from ordinary rats?</div></div>
+      <div class="textbox-prompt">Think about what a library means. What can these rats do that normal rats cannot?</div>
+      <textarea class="journal-box" id="journal-q2" data-label="Q2: chapter thinking" placeholder="Mrs. Frisby is astonished because... The library shows..." oninput="autoSave(this,'dot-q2');gatherAnswers();"></textarea>
 
-      <div class=”q-block”><div class=”q-text”><span class=”q-num”>3</span>Nicodemus tells Mrs. Frisby that Jonathan was &ldquo;very important&rdquo; to the rats and promises to help her family &mdash; but first he must tell her a long story. <strong>Why do you think Nicodemus needs to tell the story before he helps? What might the story explain?</strong></div></div>
-      <div class=”textbox-prompt”>Think about why background matters. What does Mrs. Frisby need to understand first?</div>
-      <textarea class=”journal-box” id=”journal-q3” data-label=”Q3: chapter thinking” placeholder=”Nicodemus needs to tell the story because... It might explain...” oninput=”autoSave(this,’dot-q3’);gatherAnswers();”></textarea>
+      <div class="q-block"><div class="q-text"><span class="q-num">3</span>Nicodemus tells Mrs. Frisby that Jonathan was &ldquo;very important&rdquo; to the rats and promises to help her family &mdash; but first he must tell her a long story. <strong>Why do you think Nicodemus needs to tell the story before he helps? What might the story explain?</strong></div></div>
+      <div class="textbox-prompt">Think about why background matters. What does Mrs. Frisby need to understand first?</div>
+      <textarea class="journal-box" id="journal-q3" data-label="Q3: chapter thinking" placeholder="Nicodemus needs to tell the story because... It might explain..." oninput="autoSave(this,'dot-q3');gatherAnswers();"></textarea>
     </div>
   </div>
 

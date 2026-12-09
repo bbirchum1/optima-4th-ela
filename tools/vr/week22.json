@@ -174,7 +174,7 @@
   "miss": "Not that one. Ask who sent the signal, and who was supposed to understand it."
  },
  "write": {
-  "q": "Pick one part of the rescue: a wheel, a board, the rope, the horse, the quilt, the tickets or the lantern. In <b>2 sentences</b>, say what it did for the old folks, with <b>one detail from Chapter 12</b>.",
+  "q": "Pick one part of the rescue: a wheel, a board, the rope, the horse, the quilt or the lantern. In <b>2 sentences</b>, say what it did for the old folks, with <b>one detail from Chapter 12</b>.",
   "chips": [
    {
     "k": "part",

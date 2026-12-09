@@ -2802,7 +2802,7 @@ return all.length?all[all.length-1]:null;}
   <div class="info-cell"><div class="info-icon" style="background:#E3F8ED;">📚</div><div><div class="info-label">Unit</div><div class="info-value">Unit 5</div><div class="info-detail">Prince Caspian (Lewis)</div></div></div>
   <div class="info-cell"><div class="info-icon" style="background:#EAF8FD;">📅</div><div><div class="info-label">Week</div><div class="info-value">Week 29</div><div class="info-detail">Lesson 29.2 · Day 2 of 4</div></div></div>
   <div class="info-cell"><div class="info-icon" style="background:#FFF3DC;">📖</div><div><div class="info-label">Reading</div><div class="info-value">Chapter 11</div><div class="info-detail">The Lion Roars</div></div></div>
-  <div class="info-cell"><div class="info-icon" style="background:#F0E8FF;">✏️</div><div><div class="info-label">Focus</div><div class="info-value">Commas in Dates &amp; Places</div><div class="info-detail">Latin roots: rupt / duct / form</div></div></div>
+  <div class="info-cell"><div class="info-icon" style="background:#F0E8FF;">✏️</div><div><div class="info-label">Focus</div><div class="info-value">Commas in Dates &amp; Places</div><div class="info-detail">Between date parts and place names</div></div></div>
 </div>
 
 <!-- QUOTE STRIP -->
@@ -2911,15 +2911,10 @@ return all.length?all[all.length-1]:null;}
         <div class="dol-model-label">&#10003; Correct Model &mdash; Dialogue Punctuation &amp; Proper Nouns</div>
         <div class="dol-sentence-wrap" id="dolModel">
           <span class="dol-highlight-word" onclick="dolHighlight(this,'&quot;Susan&quot; is a proper noun — always capitalized.')">Susan</span>
-          <span> said to Lucy in a very small voice</span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'A comma before a direct quote separates the speaker from the spoken words.')">,</span>
+          <span> said to Lucy in a very small voice</span><span class="dol-highlight-word" onclick="dolHighlight(this,'A comma before a direct quote separates the speaker from the spoken words.')">,</span>
           <span> </span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'Opening quotation mark begins the spoken words.')">&#x201C;</span>
-          <span>I see him now</span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'A period ends Susan&rsquo;s first statement inside the quote.')">.</span>
-          <span> I&rsquo;m sorry</span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'A period ends the second statement.')">.</span>
-          <span class="dol-highlight-word" onclick="dolHighlight(this,'Closing quotation mark ends the spoken words.')">&#x201D;</span>
+          <span class="dol-highlight-word" onclick="dolHighlight(this,'Opening quotation mark begins the spoken words.')">&#x201C;</span><span>I see him now</span><span class="dol-highlight-word" onclick="dolHighlight(this,'A period ends Susan&rsquo;s first statement inside the quote.')">.</span>
+          <span> I&rsquo;m sorry</span><span class="dol-highlight-word" onclick="dolHighlight(this,'A period ends the second statement.')">.</span><span class="dol-highlight-word" onclick="dolHighlight(this,'Closing quotation mark ends the spoken words.')">&#x201D;</span>
         </div>
         <div id="dolExplain" style="min-height:24px;margin-top:6px;font-size:13px;color:#34B76F;font-weight:700;"></div>
         <div class="dol-hint">Tap highlighted parts to see what&rsquo;s correct.</div>
@@ -3005,7 +3000,7 @@ The wind is passing by.</div>
   <div class="activity bl-cyan" data-std="ELA.4.V.1.2 ELA.4.V.1.3" data-std-id="29.2-06">
     <div class="activity-head"><div class="activity-num" style="background:#55C8E8;">2</div><div><div class="activity-title">🔤 Vocabulary: Quick Sort</div><div class="activity-sub">Sort this week&rsquo;s words by category.</div></div></div>
     <div class="activity-body">
-            <p>Sort these four vocabulary words from Chapter 11 into two groups. Tap a word, then tap the column where it belongs.</p>
+            <p>Sort these four vocabulary words from this week&rsquo;s chapters into two groups. Tap a word, then tap the column where it belongs.</p>
       <div class="sort-game" id="vocabSort" data-win="🎉 All sorted! You know your Latin roots.">
         <div class="sort-bank" id="vocabSortBank">
           <span class="sort-chip" data-group="action" onclick="pickVocabChip(this)">revelry</span>
@@ -3369,7 +3364,7 @@ function dropVocabChip(colDrop,colName){
   if(cg===colName){clone.classList.add('correct');vocabSortSelected.classList.add('placed');colDrop.appendChild(clone);vocabSortPlaced++;}
   else{clone.classList.add('wrong');colDrop.appendChild(clone);setTimeout(function(){if(colDrop.contains(clone))colDrop.removeChild(clone);},600);}
   vocabSortSelected.style.outline=''; vocabSortSelected=null;
-  if(vocabSortPlaced>=vocabSortTotal){var sc=document.getElementById('vocabSortScore');if(sc){sc.textContent='🎉 All sorted! You know these Chapter 11 words.';sc.classList.add('show');}}
+  if(vocabSortPlaced>=vocabSortTotal){var sc=document.getElementById('vocabSortScore');if(sc){sc.textContent='🎉 All sorted! You know this week’s words.';sc.classList.add('show');}}
 }
 
 /* WORD BASE MATCH */

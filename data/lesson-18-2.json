@@ -92,8 +92,8 @@
  "dol": {
   "a": {
    "raw": "the casket couldnt be opened because mamas plan wouldnt work if the soldiers saw",
-   "fixed": "<strong>The</strong> casket couldn<strong>’</strong>t be opened<strong>,</strong> because <strong>Mama’s</strong> plan wouldn<strong>’</strong>t work if the soldiers saw<strong>.</strong>",
-   "why": "A capital T to start, apostrophes in couldn’t (could + not) and wouldn’t (would + not), an apostrophe and s on Mama’s to show the plan belongs to her, a comma before because, and a period at the end."
+   "fixed": "<strong>The</strong> casket couldn<strong>’</strong>t be opened because <strong>Mama’s</strong> plan wouldn<strong>’</strong>t work if the soldiers saw<strong>.</strong>",
+   "why": "A capital T to start, apostrophes in couldn’t (could + not) and wouldn’t (would + not), an apostrophe and s on Mama’s to show the plan belongs to her, and a period at the end. No comma before because: the reason finishes the thought."
   },
   "b": {
    "raw": "peters voice didnt shake and the mourners couldnt stop listening",
